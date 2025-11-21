@@ -6,8 +6,11 @@ build-backend = "hatchling.build"
 name = "nfl"
 version = "0.1.0"
 description = "NFL analysis environment"
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 
+# Set run time dependencies for wheel file if used
 dependencies = [
     "pymc>=5",
     "pyarrow",
@@ -15,6 +18,7 @@ dependencies = [
     "nflreadpy",
 ]
 
+# Set optional dependencies for development
 [project.optional-dependencies]
 dev = [
     "black",
@@ -26,6 +30,7 @@ dev = [
     "statsmodels"
 ]
 
+# Set development environment dependencies
 [tool.hatch.envs.default]
 type = "virtual"
 dependencies = [
@@ -33,22 +38,19 @@ dependencies = [
     "pyarrow",
     "tqdm",
     "nflreadpy",
-]
-
-[tool.hatch.envs.dev]
-template = "default"
-dependencies = [
     "black",
     "flake8",
     "ipykernel",
-    "ipywidgets",
     "isort",
     "pre-commit",
     "statsmodels",
+    "ipywidgets",
 ]
 
-[tool.hatch.envs.dev.scripts]
+# easy command line scripts for common tasks
+[tool.hatch.envs.default.scripts]
 format = "black . && isort ."
 lint = "flake8 ."
-ipython = "ipython"
 register-kernel = "python -m ipykernel install --user --name nfl-dev --display-name 'NFL Dev'"
+predict = "python3 scripts/predict.py"
+train = "python3 -m nfl.train"

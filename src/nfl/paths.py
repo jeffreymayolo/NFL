@@ -2,9 +2,10 @@
 
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
-SRC_DIR = ROOT_DIR / "src"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+SRC_DIR = ROOT_DIR / "src" / "nfl"
 PREDICTION_DIR = ROOT_DIR / "predictions"
 
-for d in [SRC_DIR, PREDICTION_DIR]:
+for d in (PREDICTION_DIR,):
     d.mkdir(parents=True, exist_ok=True)

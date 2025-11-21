@@ -4,8 +4,9 @@ import json
 
 import nflreadpy as nfl
 import numpy as np
+from .paths import SRC_DIR
 
-from src.paths import SRC_DIR
+START_SEASON = 2000
 
 
 class DataLoader:
@@ -23,7 +24,7 @@ class DataLoader:
         self.current_season = nfl.get_current_season()
         self.current_week = nfl.get_current_week()
 
-        if self.start_season < 2000 or self.end_season > self.current_season:
+        if self.start_season < START_SEASON or self.end_season > self.current_season:
             raise ValueError("Data available between 2000 and the current season only.")
 
         self.load_config()

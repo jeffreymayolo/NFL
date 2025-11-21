@@ -15,12 +15,11 @@ Usage:
 
 import argparse
 
-import nflreadpy as nfl
+import nflreadpy as nflpy
+from nfl.data import DataLoader
+from nfl.model import StateSpaceModel
+from nfl.paths import PREDICTION_DIR
 from tqdm import tqdm
-
-from src.data import DataLoader
-from src.model import StateSpaceModel
-from src.paths import PREDICTION_DIR
 
 
 def predict(
@@ -42,8 +41,8 @@ def predict(
         end_week: Last week to include in backtest.
     """
     # Get current season / week
-    current_season = nfl.get_current_season()
-    current_week = nfl.get_current_week()
+    current_season = nflpy.get_current_season()
+    current_week = nflpy.get_current_week()
 
     # If all parameters None, predict current week only
     if all(x is None for x in [start_season, start_week, end_season, end_week]):
