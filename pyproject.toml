@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nfl"
+version = "0.1.0"
+description = "NFL analysis environment"
+requires-python = ">=3.10"
+
+dependencies = [
+    "pymc>=5",
+    "pyarrow",
+    "tqdm",
+    "nflreadpy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "flake8",
+    "ipykernel",
+    "ipywidgets",
+    "isort",
+    "pre-commit",
+    "statsmodels"
+]
+
+[tool.hatch.envs.default]
+type = "virtual"
+dependencies = [
+    "pymc>=5",
+    "pyarrow",
+    "tqdm",
+    "nflreadpy",
+]
+
+[tool.hatch.envs.dev]
+template = "default"
+dependencies = [
+    "black",
+    "flake8",
+    "ipykernel",
+    "ipywidgets",
+    "isort",
+    "pre-commit",
+    "statsmodels",
+]
+
+[tool.hatch.envs.dev.scripts]
+format = "black . && isort ."
+lint = "flake8 ."
+ipython = "ipython"
+register-kernel = "python -m ipykernel install --user --name nfl-dev --display-name 'NFL Dev'"
