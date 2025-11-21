@@ -35,13 +35,29 @@ hatch run python3 scripts/predict.py {options}
 ```
 Example:
 ```bash
-hatch run python3 scripts/predict.py --start-week 2020
+hatch run python3 scripts/predict.py --start-season 2025 --start-week 12 --end-season 2025 --end-week 12
 ```
 
 ## Directory
 
+Below is the directory structure with a brief description of each file.
 ```bash
-
+.
+├── README.md               # User guide
+├── notebooks
+│   └── Evaluation.ipynb    # Notebook containing performance metrics
+├── predictions             # Folder predictions are written to
+├── pyproject.toml          # project configuration
+├── scripts
+│   ├── __init__.py             
+│   └── predict.py          # Script for generating predictions
+└── src
+    ├── nfl
+    │   ├── __init__.py         
+    │   ├── config.json     # Rules for configuring team acronyms/field types 
+    │   ├── data.py         # Dataloader for downloading/preparing csv
+    │   ├── model.py        # code for prepping data and creating model
+    └── └── paths.py        # Code for resolving paths and creating necessary directories
 ```
 
 ## Methodology
